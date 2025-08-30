@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Barcode Generator</title>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 350px;
+    }
+    input, select, button {
+      margin: 8px 0;
+      padding: 10px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      background: #007bff;
+      color: #fff;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .preview {
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Barcode Generator</h2>
+    <input id="barcodeData" placeholder="Enter text or number" value="123456789012"/>
+    <select id="barcodeType">
+      <option value="CODE128">CODE128</option>
+      <option value="EAN13">EAN13</option>
+      <option value="UPC">UPC</option>
+    </select>
+    <button onclick="generateBarcode()">Generate</button>
+
+    <div class="preview">
+      <svg id="barcode"></svg>
+    </div>
+
+    <button onclick="downloadSVG()">Download SVG</button>
+    <button onclick="downloadPNG()">Download PNG</button>
+  </div>
+
+  <script>
+    function generateBarcode() {
+      const value = document.getElementById('barcodeData').value;
+      const type = document.getElementById('barcodeType').value;
+      JsBarcode("#barcode", value, {
+        format: type,
+        lineColor: "#000",
+        width: 2,
+        height: 60,
+        displayValue: true
+      });
+    }
+
+    function downloadSVG() {
+      const svg = document.getElementById("barcode");
+      const data = new XMLSerializer().serializeToString(svg);
+      const blob = new Blob([data], {type: "image/svg+xml"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "barcode.svg";
+      a.click();
+    }
+
+    function downloadPNG() {
+      const svg = document.getElementById("barcode");
+      const xml = new XMLSerializer().serializeToString(svg);
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      const img = new Image();
+      img.onload = () => {
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.drawImage(img, 0, 0);
+        const url = canvas.toDataURL("image/png");
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "barcode.png";
+        a.click();
+      };
+      img.src = "data:image/svg+xml;base64," + btoa(xml);
+    }
+
+    // auto-generate on page load
+    generateBarcode();
+  </script>
+</body>
+</html>
