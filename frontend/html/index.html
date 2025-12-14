@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRCGN</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+
+</head>
+
+<body>
+    <!-- navbar start -->
+    <div class="navbar">
+        <div class="logo">
+            <a href="index.html">BarCodeX</a>
+        </div>
+        <ul class="navbarlinks">
+            <li><a href="#section1">Home</a></li>
+            <li><a href="#section2">Generator</a></li>
+            <li><a href="#section3">Features</a></li>
+            <li><a href="#section5">About</a></li>
+            <li><a href="#section6">Contact</a></li>
+        </ul>
+        <!-- <div class="profile"></div> -->
+    </div>
+
+    <!-- navbar end -->
+
+    <!-- home page start-->
+
+    <div class="section1" id="section1">
+        <div class="txt">
+            <h1>Generate Barcodes Instantly</h1>
+            <p>Fast, free, and customizable barcode generator online</p>
+        </div>
+        <button1 id="gn"><a href="#section2">Generate Now</a></button1>
+        <button1 id="lm"><a href="#section5">Learn More</a></button1>
+
+    </div>
+
+    <!-- home page end -->
+
+    <!-- Generator section start -->
+    <div class="section2" id="section2">
+        <div class="card">
+            <h2>Barcode Generator</h2>
+            <input id="barcodeData" placeholder="Enter text or number" />
+            <select id="barcodeType">
+                <option value="CODE128">CODE128</option>
+                <option value="EAN13">EAN13</option>
+                <option value="UPC">UPC</option>
+            </select>
+            <button onclick="generateBarcode()">Generate</button>
+
+            <div class="preview">
+                <svg id="barcode">preview</svg>
+            </div>
+
+            <button onclick="downloadSVG()">Download SVG</button>
+            <button onclick="downloadPNG()">Download PNG</button>
+        </div>
+    </div>
+
+
+    <!-- generator section end -->
+
+    <!-- features section start -->
+    <div class="section3" id="section3">
+        <h2>Features</h2>
+        <div class="txt">
+            <p>Generate barcodes in real-time as you type. No waiting, no signup.</p>
+            <p>Supports CODE128, EAN13, UPC and more industry-standard formats.</p>
+            <p>Download high-quality barcodes in SVG or PNG format for print & web.</p>
+            <p>Completely free to use. No login, no watermark, no limits.</p>
+        </div>
+
+    </div>
+    <div class="section4">
+        <div class="card2">Fast Generation</div>
+        <div class="card2">No Signup and Login</div>
+        <div class="card2">Download SVG/PNG</div>
+        <div class="card2">Free, Secure & Unlimited</div>
+    </div>
+
+    <!-- features section end -->
+
+    <!-- about section start -->
+    <div class="section5" id="section5">
+        <div class="txt">
+            <h2>About Us</h2>
+        </div>
+        <div class="txt">
+            <p>This Barcode Generator is a fast, lightweight, and easy-to-use web tool designed for developers,
+                businesses, and students. It allows you to generate industry-standard barcodes instantly without any
+                signup or installation. While the user interface is designed using HTML, CSS, and JavaScript for a
+                smooth experience, the actual barcode generation is handled by Python on the server side.This approach
+                ensures accurate barcode creation, better performance, and scalability for future features like APIs and
+                bulk generation.The project focuses on simplicity, performance, and clean UI to deliver a smooth user
+                experience.</p>
+            <b>Designed for developers, businesses, and everyday users who need fast and reliable barcode
+                generation.</b>
+        </div>
+    </div>
+
+
+    <!-- about section end -->
+
+    <!-- contant section start -->
+    <div class="section6" id="section6">
+        <h2>Contact Us</h2>
+        <form id="feedbackForm">
+            <div class="card2">
+                <input type="email" placeholder="Email Id" required>
+                <textarea name="Suggestion" placeholder="Suggestion" id="sug" cols="35" rows="18"></textarea>
+                <button id="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+
+
+
+    <!-- contact section end -->
+
+
+    <script src="../js/script.js"></script>
+</body>
+
+</html>
