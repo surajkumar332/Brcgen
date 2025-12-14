@@ -2,7 +2,7 @@ body {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Inter", "Segoe UI", sans-serif;
+  font-family: sans-serif;
   /* background: linear-gradient(90deg, #1E3A8A, #C9A227); */
   /* background: linear-gradient(to bottom, #0b0927, #423939); */
   background: linear-gradient(135deg, #fef2de, #fdd27c);
@@ -245,4 +245,167 @@ button:hover {
 .section6 #submit{
     width: 10vw;
     margin-left: 15vw;
+}
+
+
+
+/* responsive */
+
+/* tablets (max 1024px)  */
+@media (max-width: 1024px) {
+
+  .navbarlinks {
+    margin-left: auto;
+    margin-right: 20px;
+    gap: 4vw;
+  }
+
+  .section1 .txt h1 {
+    font-size: 3.5rem;
+  }
+
+  .section1 .txt p {
+    font-size: 24px;
+    margin: 40px;
+  }
+
+  .section1 #gn {
+    margin-left: 35vw;
+  }
+
+  .section2 {
+    margin-left: 20vw;
+  }
+
+  .card {
+    width: 420px;
+  }
+
+  .section4 {
+    flex-wrap: wrap;
+  }
+
+  .section6 .card2 {
+    width: 60vw;
+    margin-left: 20vw;
+  }
+
+  .section6 input,
+  .section6 #sug {
+    width: 50vw;
+    margin-left: 5vw;
+  }
+
+  .section6 #submit {
+    width: 20vw;
+    margin-left: 20vw;
+  }
+}
+
+
+ /* mobile (max 768px)  */
+@media (max-width: 768px) {
+
+  .navbar {
+    justify-content: space-between;
+    padding: 0 15px;
+  }
+
+  .navbarlinks {
+    display: none; 
+  }
+
+  .section1 {
+    height: auto;
+    padding-bottom: 40px;
+  }
+
+  .section1 .txt h1 {
+    font-size: 2.5rem;
+    margin-top: 10vh;
+  }
+
+  .section1 .txt p {
+    font-size: 18px;
+    margin: 20px;
+  }
+
+  .section1 #gn,
+  .section1 #lm {
+    margin-left: 25vw;
+    margin-top: 10px;
+  }
+
+  .section2 {
+    margin-left: 5vw;
+  }
+
+  .card {
+    width: 90%;
+  }
+
+  .section3 h2 {
+    font-size: 32px;
+  }
+
+  .section3 p {
+    font-size: 18px;
+  }
+
+  .section4 {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .section5 {
+    width: 90%;
+    margin-left: 5vw;
+  }
+
+  .section5 .txt h2 {
+    font-size: 32px;
+  }
+
+  .section6 {
+    height: auto;
+    padding-bottom: 40px;
+  }
+
+  .section6 .card2 {
+    width: 90%;
+    margin-left: 5%;
+  }
+
+  .section6 input,
+  .section6 #sug {
+    width: 80%;
+    margin-left: 10%;
+  }
+
+  .section6 #submit {
+    width: 40%;
+    margin-left: 30%;
+  }
+}
+
+
+/*  small mobile (max 480px)*/
+@media (max-width: 480px) {
+
+  .section1 .txt h1 {
+    font-size: 2rem;
+  }
+
+  .section1 .txt p {
+    font-size: 16px;
+  }
+
+  .section4 .card2 {
+    width: 85%;
+    height: auto;
+  }
+
+  .section6 h2 {
+    font-size: 32px;
+  }
 }
